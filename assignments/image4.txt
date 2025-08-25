@@ -1,0 +1,19 @@
+Round - Robin - sebduling!
+→ The Round - Robin (RR) Schduling algoriam is de signe d
+especially for time-shaving systems.
+1 Tt is similar 10 FuFS schdality, bas pacem ption, is added
+to enable the system to switch b/co processe.
+- A smou unit ot time saued a time quantam or time
+slice is detined.
+→ A time quantam is generally Bom lo to 1oo mitseconds
+in length.
+11 The average waltig time under the RR policy is enten
+long. consider the following set ot protess that arrive
+at time o, with the length of the cpu burst given
+in millisconds:
+process
+p2
+Bury time:
+24
+3
+2025/08/24 19:25

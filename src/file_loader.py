@@ -1,14 +1,10 @@
 import os
-from typing import Dict
 
-def load_student_texts(folder_path: str) -> Dict[str, str]:
+def load_student_texts(folder_path="assignments"):
     student_texts = {}
-    if not os.path.isdir(folder_path):
-        return student_texts
-
-    for filename in sorted(os.listdir(folder_path)):
-        if filename.lower().endswith(".txt"):
-            sid = os.path.splitext(filename)[0]  # "student1"
+    for filename in os.listdir(folder_path):
+        if filename.endswith(".txt"):
+            student_id = os.path.splitext(filename)[0]
             with open(os.path.join(folder_path, filename), "r", encoding="utf-8") as f:
-                student_texts[sid] = f.read().strip()
+                student_texts[student_id] = f.read().strip()
     return student_texts

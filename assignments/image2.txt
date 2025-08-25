@@ -1,0 +1,13 @@
+process Structures
+→ A process is more than the program code, co hich is.
+known as the text secion
+→ It allo Includes the corrent activity
+° → The value of program counter
+→ The contents on the process of registerd
+-1 it allo Includes the process stack 1 conch comais
+temporary dada
+→ It also includes the data section, chich comaine
+global variables
+→ It may also Prewde a heap which is memory that i
+dynamically allocaled deig process rantime
+2025/08/24 17:57

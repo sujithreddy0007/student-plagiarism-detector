@@ -1,29 +1,36 @@
-from typing import Dict, List
+from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
-from sklearn.cluster import AgglomerativeClustering
 
-def cluster_by_similarity(
-    ids: List[str],
-    embeddings: np.ndarray,
-    similarity_threshold: float = 0.75
-) -> Dict[int, List[str]]:
+def cluster_by_similarity(ids, X, similarity_threshold=0.75):
     """
-    Agglomerative clustering with cosine distance.
-    distance = 1 - similarity -> threshold on distance
+    Cluster documents based on cosine similarity.
+    Args:
+        ids: list of student IDs (strings)
+        X: document embeddings (numpy array)
+        similarity_threshold: float, 0..1, minimum similarity to be in the same group
+    Returns:
+        List of groups, each group is a list of student IDs
     """
-    clustering = AgglomerativeClustering(
-        n_clusters=None,
-        distance_threshold=1 - similarity_threshold,
-        linkage="average",
-        metric="cosine",   # modern sklearn uses 'metric' instead of deprecated 'affinity'
-        compute_full_tree=True,
-    )
-    labels = clustering.fit_predict(embeddings)
+    n = len(ids)
+    if n == 0:
+        return []
 
-    groups: Dict[int, List[str]] = {}
-    for sid, lab in zip(ids, labels):
-        groups.setdefault(int(lab), []).append(sid)
+    sim_matrix = cosine_similarity(X)
+    visited = set()
+    groups = []
 
-    # Renumber clusters 1..k in display order
-    remap = {old: i+1 for i, old in enumerate(sorted(groups))}
-    return {remap[k]: sorted(v) for k, v in groups.items()}
+    for i in range(n):
+        if i in visited:
+            continue
+        # start a new group
+        group = [ids[i]]
+        visited.add(i)
+
+        for j in range(i + 1, n):
+            if j not in visited and sim_matrix[i][j] >= similarity_threshold:
+                group.append(ids[j])
+                visited.add(j)
+
+        groups.append(group)
+
+    return groups
